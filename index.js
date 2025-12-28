@@ -36,6 +36,16 @@ function handleDeleteBook (book, card) {
     bookList.removeChild(card);
 }
 
+function handleReadClicked (book, btn) {
+    myLibrary.map(curr => {
+        if(curr === book) {
+            curr.read = !book.read;
+            btn.setAttribute('class', curr.read ? 'green' : 'red');
+            btn.textContent = curr.read ? 'Read' : 'Unread';
+        }
+    });
+}
+
 const theHobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 232, true);
 const theHungerGames = new Book('The Hunger Games', 'Suzanne Collins', 753, false);
 const fifthSeason = new Book('Fifth Season', 'N.K. Jemisin', 675, true);
@@ -49,23 +59,34 @@ function createBookCard(book) {
     const title = document.createElement('h2');
     const author = document.createElement('p');
     const pages = document.createElement('p');
+    const btnDiv = document.createElement('div');
     const deleteBtn = document.createElement('button');
+    const readBtn = document.createElement('button');
 
     card.classList.add('book-card');
     card.setAttribute('id', book.id);
+    btnDiv.setAttribute('class', 'card-btns')
+    
 
 
     title.textContent = `"${book.title}"`;
     author.textContent = book.author;
     pages.textContent = `${book.pages} pages`;
     deleteBtn.textContent = `Delete`;
+    
 
     card.appendChild(title);
     card.appendChild(author);
     card.appendChild(pages);
-    card.appendChild(deleteBtn);
+    card.appendChild(btnDiv);
+    btnDiv.appendChild(readBtn);
+    btnDiv.appendChild(deleteBtn);
 
+    readBtn.addEventListener('click', () => handleReadClicked(book, readBtn))
     deleteBtn.addEventListener('click', () => handleDeleteBook(book, card));
+    
+    readBtn.setAttribute('class', book.read ? 'green' : 'red')
+    readBtn.textContent = book.read ? 'Read' : 'Unread';
 
     return card;
 }
