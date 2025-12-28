@@ -13,8 +13,12 @@ function addBookToLibrary (book) {
 }
 
 const theHobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 232, true);
+const theHungerGames = new Book('The Hunger Games', 'Suzanne Collins', 753, false);
+const fifthSeason = new Book('Fifth Season', 'N.K. Jemisin', 675, true);
 
 addBookToLibrary(theHobbit);
+addBookToLibrary(theHungerGames);
+addBookToLibrary(fifthSeason);
 
 function createBookCard(book) {
     const card = document.createElement('div');
@@ -24,6 +28,8 @@ function createBookCard(book) {
     const deleteBtn = document.createElement('button');
 
     card.classList.add('book-card');
+    card.setAttribute('id', book.id);
+
 
     title.textContent = `"${book.title}"`;
     author.textContent = book.author;
@@ -40,6 +46,6 @@ function createBookCard(book) {
 
 const bookList = document.getElementById('book-list');
 
-myLibrary.map(book => {
+myLibrary.map((book) => {
     bookList.appendChild(createBookCard(book));
 })
