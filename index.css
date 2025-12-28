@@ -49,3 +49,33 @@ footer {
     align-items: center;
     border: 1px solid black;
 }
+
+/* New Book Modal */
+
+dialog {
+    margin: auto;
+    border: 2px solid gray;
+    border-radius: 10px;
+    box-shadow: 3px 3px rgba(0, 0, 0, 0.25);
+}
+
+dialog>form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+dialog>form>h1 {
+    text-align: center;
+}
+
+dialog>form>p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: space-around;
+}
