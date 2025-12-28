@@ -12,6 +12,25 @@ function addBookToLibrary (book) {
     myLibrary.push(book);
 }
 
+function handleNewBook (e) {
+    console.log('New book pressed');
+    newBookModal.showModal();
+}
+
+function handleNewBookForm (e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const title = formData.get('title');
+    const author = formData.get('author');
+    const pages = formData.get('pages');
+    const read = formData.get('read') ? true : false;
+    const newBook = new Book(title, author, pages, read);
+    addBookToLibrary(newBook);
+    bookList.appendChild(createBookCard(newBook))
+    e.target.reset();
+    newBookModal.close();
+}
+
 const theHobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 232, true);
 const theHungerGames = new Book('The Hunger Games', 'Suzanne Collins', 753, false);
 const fifthSeason = new Book('Fifth Season', 'N.K. Jemisin', 675, true);
@@ -45,6 +64,16 @@ function createBookCard(book) {
 }
 
 const bookList = document.getElementById('book-list');
+const addNewBook = document.getElementById('new-book');
+const newBookModal = document.getElementById('book-dialog');
+const newBookForm = document.getElementById('add-book');
+const cancelBtn = document.getElementById('cancel');
+
+
+addNewBook.addEventListener('click', handleNewBook);
+newBookForm.addEventListener('submit', handleNewBookForm);
+cancelBtn.addEventListener('click', () => newBookModal.close());
+
 
 myLibrary.map((book) => {
     bookList.appendChild(createBookCard(book));
