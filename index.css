@@ -24,6 +24,19 @@ footer {
     padding: 1rem;
 }
 
+.book-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    padding: 10px;
+    gap: 1rem;
+}
+
 /* Book Card */
 
 .book-card {
@@ -32,8 +45,7 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    flex-basis: .25;
+    justify-content: space-between;
+    align-items: center;
     border: 1px solid black;
-    width: 25%;
-    margin: 10px;
 }
