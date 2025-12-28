@@ -1,4 +1,4 @@
-const myLibrary = [];
+let myLibrary = [];
 
 function Book (title, author, pages, read) {
     this.id = crypto.randomUUID();
@@ -31,6 +31,11 @@ function handleNewBookForm (e) {
     newBookModal.close();
 }
 
+function handleDeleteBook (book, card) {
+    myLibrary = myLibrary.filter(b => b.id !== book.id);
+    bookList.removeChild(card);
+}
+
 const theHobbit = new Book('The Hobbit', 'J.R.R. Tolkien', 232, true);
 const theHungerGames = new Book('The Hunger Games', 'Suzanne Collins', 753, false);
 const fifthSeason = new Book('Fifth Season', 'N.K. Jemisin', 675, true);
@@ -59,6 +64,8 @@ function createBookCard(book) {
     card.appendChild(author);
     card.appendChild(pages);
     card.appendChild(deleteBtn);
+
+    deleteBtn.addEventListener('click', () => handleDeleteBook(book, card));
 
     return card;
 }
