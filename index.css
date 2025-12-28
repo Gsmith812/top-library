@@ -50,6 +50,32 @@ footer {
     border: 1px solid black;
 }
 
+.card-btns {
+    display: flex;
+    gap: 1rem;
+}
+
+.card-btns > button {
+    border: none;
+    border-radius: 1.5rem;
+    padding: .75rem;
+}
+
+.card-btns > button:hover {
+    box-shadow: 1px 1px rgba(0, 0, 0, 0.5);
+    opacity: .75;
+}
+
+.green {
+    background-color: green;
+    color: white;
+}
+
+.red {
+    background-color: red;
+    color: white;
+}
+
 /* New Book Modal */
 
 dialog {
